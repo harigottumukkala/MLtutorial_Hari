@@ -17,14 +17,14 @@ class Model(eqx.Module):
 
     def __init__(self, *, key: PRNGKeyArray):
         self.layers = (
-            klax.nn.Linear("scalar", 16, weight_init=he_normal(), key=key),
-            klax.nn.Linear(16, 16, weight_init=he_normal(), key=key),
-            klax.nn.Linear(16, "scalar", weight_init=he_normal(), key=key),
+            klax.nn.Linear("scalar", 32, weight_init=he_normal(), key=key),
+            klax.nn.Linear(32, 32, weight_init=he_normal(), key=key),
+            klax.nn.Linear(32, "scalar", weight_init=he_normal(), key=key),
         )
 
         self.activations = (
-            jax.nn.softplus,
-            jax.nn.softplus,
+            jax.nn.relu,
+            jax.nn.relu,
             lambda x: x,
         )
 
